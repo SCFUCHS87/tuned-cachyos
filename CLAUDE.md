@@ -9,11 +9,12 @@ An Arch/AUR package (`tuned-cachyos-profiles-git`) that installs custom TuneD pr
 ## Build & install
 
 ```bash
-makepkg -si          # build package and install via pacman
+makepkg              # build without installing
+makepkg -si          # build and install; only after explicit approval
 makepkg --printsrcinfo > .SRCINFO   # regenerate .SRCINFO for AUR submission
 ```
 
-Manual apply without packaging (for quick testing):
+Manual apply without packaging (for quick testing). This changes the live system, so get approval for the specific change first:
 ```bash
 sudo cp -r etc/tuned/profiles/* /etc/tuned/profiles/
 
@@ -88,11 +89,11 @@ Per-profile-specific scripts go under `etc/tuned/profiles/<name>/scripts/` inste
 
 **Changing `PKGBUILD` (deps, options, package logic):**
 - Always regenerate `.SRCINFO` afterwards: `makepkg --printsrcinfo > .SRCINFO`
-- Commit both files together
+- Include both files in the same commit, only when a commit is requested
 
 **Changing `scripts/pci-pm.sh`:**
 - Update the Scripts section in `CLAUDE.md` if behavior changes
-- Copy to live profiles manually for testing, or rebuild with `makepkg -si`
+- Copy to live profiles manually for testing, or rebuild with `makepkg -si` (either needs approval first)
 
 **Changing the install script (`tuned-cachyos-profiles-git.install`):**
 - Update the ppd.conf lifecycle description in `CLAUDE.md` and `README.md`
